@@ -4,7 +4,7 @@ function asyncHandler(funcao) {
         // a próxima função do middleware ou a rota. E qual funçõa é esta que será a proxima? respostas: asyncHandler. 
         // E o next está dentro de quem? respostas: do erro handler
 
-        console.log("Entrei no async");
+        console.log("Entrei no asyncHanddler");
         Promise
             .resolve( // resolve significa? é como se fosse um try. E se entrar no resolve, qual função é chamada? respostas: 
                 // chama a função que foi passada como parâmetro. E essa função chama quem? respostas: o next. Quem é o next? 

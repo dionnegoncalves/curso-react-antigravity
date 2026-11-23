@@ -31,11 +31,11 @@ function validarLogin(dados) {
     const senha = String(dados.senha ?? "").trim();
 
     if (!email || !senha) {
-        throw new AppError("E-mail e senha são obrigatórios", 400);
+        throw new AppError("Email e senha são obrigatórios", 400);
     }
 
     if (!email.includes("@") || !email.includes(".")) {
-        throw new AppError("E-mail inválido", 400);
+        throw new AppError("Email inválido", 400);
     }
 
     if (senha.length < 8) {

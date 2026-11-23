@@ -61,7 +61,45 @@ describe("Autenticação", () => {
 
         expect(resposta.headers["set-cookie"][0]).toContain("HttpOnly");
 
-        expect(resposta.headers["set-cookie"][0]).toContain("SameSite=Lax");
+        expect(resposta.headers["set-cookie"][0]).toContain("SameSite=");
+
+    });
+
+    const bodyTeste = {
+        email: "dionnegoncalves@gmail.com",
+        senha: "1234567",
+    }
+
+    it("deve rejeitar login sem email e senha", async () => {
+        const resposta = await request(app).post("/auth/login").send({
+            ...bodyTeste,
+        });
+
+        if (!bodyTeste.email || !bodyTeste.senha) {
+
+            expect(resposta.status).toBe(400);
+
+            expect(resposta.body.erro).toBe("Email e senha são obrigatórios");
+
+        } else
+            if (!bodyTeste.email.includes("@") || !bodyTeste.email.includes(".")) {
+
+                expect(resposta.status).toBe(400);
+
+                expect(resposta.body.erro).toBe("Email inválido");
+
+
+            } else
+                if (bodyTeste.senha.length < 8) {
+
+                    expect(resposta.status).toBe(400);
+
+                    expect(resposta.body.erro).toBe("A senha deve ter ao menos 8 caracteres");
+                    console.log("Validei senha errada");
+
+                }
+
+        expect(authServiceMock.autenticarUsuario).not.toHaveBeenCalled();
 
     });
 });

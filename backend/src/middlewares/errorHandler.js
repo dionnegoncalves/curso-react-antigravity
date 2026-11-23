@@ -13,6 +13,6 @@ function errorHandler(erro, req, res, next) {
         statusCode,
         mensagem,*/
     });
-    console.log(mensagem);
+    console.log("Estou no erroHandler: " + mensagem);
 }
 export default errorHandler;
