@@ -102,4 +102,41 @@ describe("Autenticação", () => {
         expect(authServiceMock.autenticarUsuario).not.toHaveBeenCalled();
 
     });
+
+    it("deve cadastrar um usuario", async () => {
+        // simulação de usuário criado
+        const usuarioCriado = {
+            id: 1,
+            nome: "Maria",
+            email: "maria@email.com",
+        };
+
+        // simulando o resolve de uma promise
+        authServiceMock.cadastrarUsuario.mockResolvedValue(usuarioCriado);
+
+        const resposta = await request(app).post("/auth/cadastro").send({
+            id: 1,
+            nome: "Maria",
+            email: "maria@email.com",
+            senha: "12345678",
+        });
+
+        // 201 -> criado
+        expect(resposta.status).toBe(201);
+
+        // verifica se o usuário criado é igual ao usuário enviado
+        expect(resposta.body).toEqual({
+            usuario: usuarioCriado,
+        });
+
+        // verificando se a senha aparece na resposta
+        expect(resposta.body.usuario.senha).toBeUndefined();
+
+        // verificando se a senha hash aparece na resposta
+        expect(resposta.body.usuario.senhaHash).toBeUndefined();
+
+        // API pode retornar id, nome e email
+        // API não pode retornar senha e senhaHash
+
+    });
 });

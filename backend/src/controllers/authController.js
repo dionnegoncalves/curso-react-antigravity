@@ -29,7 +29,7 @@ async function cadastrar(req, res) {
     // se passou pelo validador, vai para o service
     const usuario = await authService.cadastrarUsuario(dados); // recebe e direciona a regra de negócio -> recebe objeto
 
-    res.status(201).json(usuario); // retorna o usuário criado
+    res.status(201).json({ usuario }); // retorna o usuário criado
 }
 
 async function login(req, res) {
