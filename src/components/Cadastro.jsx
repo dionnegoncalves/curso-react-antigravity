@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { cadastrar as cadastrarUsuario } from "../services/authService.js";
 
 function Cadastro({ aoVoltarLogin }) {
     const [nome, setNome] = useState("");
@@ -10,39 +11,30 @@ function Cadastro({ aoVoltarLogin }) {
     const [mensagem, setMensagem] = useState("");
 
     async function cadastrar(event) {
+
         event.preventDefault();
+
         setErro("");
         setMensagem("");
 
         if (senha !== confirmarSenha) {
-            setErro("As senhas não são iguais");
+
+            setErro("As senhas não são iguais.");
+
             return;
         }
 
         try {
-            const resposta = await fetch("http://localhost:3001/auth/cadastro",
-                {
-                    method: "POST",
-                    credentials: "include",
 
-                    headers: { "Content-Type": "application/json" },
+            await cadastrarUsuario(
+                nome,
+                email,
+                senha
+            );
 
-                    body: JSON.stringify({
-                        nome,
-                        email,
-                        senha
-                    })
-                }
-            )
-
-            const dados = await resposta.json();
-
-            if (!resposta.ok) {
-                setErro(dados.erro || "Erro ao cadastrar usuário");
-                return;
-            }
-
-            setMensagem("Usuário cadastrado com sucesso");
+            setMensagem(
+                "Usuário cadastrado com sucesso!"
+            );
 
             setNome("");
             setEmail("");
@@ -50,11 +42,58 @@ function Cadastro({ aoVoltarLogin }) {
             setConfirmarSenha("");
 
         } catch (erro) {
-            console.error(erro);
 
-            setErro("Não foi possível conectar ao servidor");
+            setErro(erro.message);
+
         }
     }
+
+    // async function cadastrar(event) {
+    //     event.preventDefault();
+    //     setErro("");
+    //     setMensagem("");
+
+    //     if (senha !== confirmarSenha) {
+    //         setErro("As senhas não são iguais");
+    //         return;
+    //     }
+
+    //     try {
+    //         const resposta = await fetch("http://localhost:3001/auth/cadastro",
+    //             {
+    //                 method: "POST",
+    //                 credentials: "include",
+
+    //                 headers: { "Content-Type": "application/json" },
+
+    //                 body: JSON.stringify({
+    //                     nome,
+    //                     email,
+    //                     senha
+    //                 })
+    //             }
+    //         )
+
+    //         const dados = await resposta.json();
+
+    //         if (!resposta.ok) {
+    //             setErro(dados.erro || "Erro ao cadastrar usuário");
+    //             return;
+    //         }
+
+    //         setMensagem("Usuário cadastrado com sucesso");
+
+    //         setNome("");
+    //         setEmail("");
+    //         setSenha("");
+    //         setConfirmarSenha("");
+
+    //     } catch (erro) {
+    //         console.error(erro);
+
+    //         setErro("Não foi possível conectar ao servidor");
+    //     }
+    // }
 
 
 

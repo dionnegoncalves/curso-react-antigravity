@@ -22,3 +22,29 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Dependências
+node_modules/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Banco SQLite local
+*.db
+*.db-journal
+
+# Prisma Client gerado
+backend/generated/
+
+# Builds
+dist/
+build/
+
+# Logs
+*.log 
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { login } from "../services/authService.js";
 
 function Login({ aoLogar, aoCadastrar }) { // props tem que ter chaves
     const [email, setEmail] = useState("");
@@ -7,37 +8,53 @@ function Login({ aoLogar, aoCadastrar }) { // props tem que ter chaves
     async function enviar(event) {
         event.preventDefault();
 
-        const resposta = await fetch("http://localhost:3001/auth/login",
-            {
-                method: "POST",
-                credentials: "include",
-                headers: {
-                    "Content-Type": "application/json"
-                },
+        setErro("");
 
-                body: JSON.stringify({ email, senha }),
-            }
-        );
+        try {
 
-        const dados = await resposta.json(); // tem que usar await aqui? sim! se nao, recebe a promise. MAs já tem await no fetch? sim! Então por usar dois await?
-        //  respostas: porque um é do fetch e o outro é do json. Como vou saber quando devo usar await? Resposta: Sempre que a função retornar uma promise. 
-        // E como vou saber qual função retorna promise? Resposta: Pela documentação ou pelo tipo de retorno da função. E qual o tipo de retorno? 
-        // Resposta: Vai retornar uma promise. O que é uma promise? Resposta: É um objeto que representa a conclusão ou falha de uma operação assíncrona. 
-        // E o que é uma operação assíncrona? Resposta: É uma operação que não bloqueia a execução do código.
-        // E como vou saber qual operação é assíncrona? Resposta: Pela documentação ou pelo tipo de retorno da função. E porque transformar dados em json com a função json() é assicrono?
-        // Resposta: Porque o método json() é uma função assíncrona, ou seja, ele não bloqueia a execução do código.
+            const dados = await login(email, senha);
 
+            aoLogar(dados.usuario);
 
+        } catch (erro) {
 
-        if (!resposta.ok) {
-            alert(dados.erro || "Erro no login");
-            return;
+            setErro(erro.message);
 
         }
 
-        alert("Login realizado com sucesso");
+        // event.preventDefault();
 
-        aoLogar(dados.usuario); // chama a função que foi enviada via props, no caso, o componente App -> setUsuario
+        // const resposta = await fetch("http://localhost:3001/auth/login",
+        //     {
+        //         method: "POST",
+        //         credentials: "include",
+        //         headers: {
+        //             "Content-Type": "application/json"
+        //         },
+
+        //         body: JSON.stringify({ email, senha }),
+        //     }
+        // );
+
+        // const dados = await resposta.json(); // tem que usar await aqui? sim! se nao, recebe a promise. MAs já tem await no fetch? sim! Então por usar dois await?
+        // //  respostas: porque um é do fetch e o outro é do json. Como vou saber quando devo usar await? Resposta: Sempre que a função retornar uma promise. 
+        // // E como vou saber qual função retorna promise? Resposta: Pela documentação ou pelo tipo de retorno da função. E qual o tipo de retorno? 
+        // // Resposta: Vai retornar uma promise. O que é uma promise? Resposta: É um objeto que representa a conclusão ou falha de uma operação assíncrona. 
+        // // E o que é uma operação assíncrona? Resposta: É uma operação que não bloqueia a execução do código.
+        // // E como vou saber qual operação é assíncrona? Resposta: Pela documentação ou pelo tipo de retorno da função. E porque transformar dados em json com a função json() é assicrono?
+        // // Resposta: Porque o método json() é uma função assíncrona, ou seja, ele não bloqueia a execução do código.
+
+
+
+        // if (!resposta.ok) {
+        //     alert(dados.erro || "Erro no login");
+        //     return;
+
+        // }
+
+        // alert("Login realizado com sucesso");
+
+        // aoLogar(dados.usuario); // chama a função que foi enviada via props, no caso, o componente App -> setUsuario
 
     }
 
